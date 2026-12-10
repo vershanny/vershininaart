@@ -4,11 +4,8 @@ collection: graphic-print
 description: Art series
 draft: false
 weight: 4
-featured: false
-square: false
 works:
-  - id: korabli-work-1
-    title: Переправа
+  - title: Переправа
     image:
       src: korabli-work-1.png
       alt: Графическая работа Заброшенные корабли — лист 1
@@ -16,8 +13,7 @@ works:
     technique: Графика
     size: 40 × 60
     sheet: 1/9
-  - id: korabli-work-2
-    title: Сети
+  - title: Сети
     image:
       src: korabli-work-2.png
       alt: Графическая работа Заброшенные корабли — лист 2
@@ -25,8 +21,7 @@ works:
     technique: Графика
     size: 40 × 60
     sheet: 2/9
-  - id: korabli-work-3
-    title: Поле
+  - title: Поле
     image:
       src: korabli-work-3.png
       alt: Графическая работа Заброшенные корабли — лист 3
@@ -34,8 +29,7 @@ works:
     technique: Графика
     size: 40 × 60
     sheet: 3/9
-  - id: korabli-work-4
-    title: Лодка
+  - title: Лодка
     image:
       src: korabli-work-4.png
       alt: Графическая работа Заброшенные корабли — лист 4
@@ -43,8 +37,7 @@ works:
     technique: Графика
     size: 40 × 60
     sheet: 4/9
-  - id: korabli-work-5
-    title: Остов корабля
+  - title: Остов корабля
     image:
       src: korabli-work-5.png
       alt: Графическая работа Заброшенные корабли — лист 5
@@ -52,8 +45,7 @@ works:
     technique: Графика
     size: 40 × 60
     sheet: 5/9
-  - id: korabli-work-6
-    title: Волны
+  - title: Волны
     image:
       src: korabli-work-6.png
       alt: Графическая работа Заброшенные корабли — лист 6
@@ -61,8 +53,7 @@ works:
     technique: Графика
     size: 40 × 60
     sheet: 6/9
-  - id: korabli-work-7
-    title: Лодка
+  - title: Лодка
     image:
       src: korabli-work-7.png
       alt: Графическая работа Заброшенные корабли — лист 7
@@ -70,8 +61,7 @@ works:
     technique: Графика
     size: 40 × 60
     sheet: 7/9
-  - id: korabli-work-8
-    title: Скелет
+  - title: Скелет
     image:
       src: korabli-work-8.png
       alt: Графическая работа Заброшенные корабли — лист 8
@@ -79,8 +69,7 @@ works:
     technique: Графика
     size: 40 × 60
     sheet: 8/9
-  - id: korabli-work-9
-    title: Заброшенные корабли
+  - title: Заброшенные корабли
     image:
       src: korabli-work-9.png
       alt: Графическая работа Заброшенные корабли — лист 9
@@ -91,3 +80,4 @@ works:
 ---
 
 # Заброшенные корабли
+

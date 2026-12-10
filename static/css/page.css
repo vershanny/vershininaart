@@ -33,14 +33,14 @@ body {
         color 220ms ease;
 }
 
-:root[data-theme="light"] body {
+body[data-theme="light"] {
     background: var(--bg-light);
     color: var(--text-light);
 }
 
-:root[data-theme="light"] .site-header__back-icon img,
-:root[data-theme="light"] .nav img,
-:root[data-theme="light"] .theme-toggle img {
+body[data-theme="light"] .site-header__back-icon img,
+body[data-theme="light"] .nav img,
+body[data-theme="light"] .theme-toggle img {
     filter: brightness(0) saturate(100%);
 }
 
@@ -84,12 +84,12 @@ body {
     color: var(--text-dark);
 }
 
-:root[data-theme="light"] .site-header__back {
+body[data-theme="light"] .site-header__back {
     color: var(--muted-light);
 }
 
-:root[data-theme="light"] .site-header__back:hover,
-:root[data-theme="light"] .site-header__back:focus-visible {
+body[data-theme="light"] .site-header__back:hover,
+body[data-theme="light"] .site-header__back:focus-visible {
     color: var(--text-light);
 }
 
@@ -190,7 +190,7 @@ body {
     text-align: left;
 }
 
-:root[data-theme="light"] .cv__section-title {
+body[data-theme="light"] .cv__section-title {
     color: rgba(15, 18, 21, 0.5);
 }
 
@@ -233,7 +233,7 @@ body {
     flex: 1;
 }
 
-:root[data-theme="light"] .cv__item-title {
+body[data-theme="light"] .cv__item-title {
     color: #0f1215;
 }
 
@@ -256,7 +256,7 @@ body {
     flex-shrink: 0;
 }
 
-:root[data-theme="light"] .cv__item-year {
+body[data-theme="light"] .cv__item-year {
     color: rgba(15, 18, 21, 0.5);
 }
 
@@ -277,7 +277,7 @@ body {
     text-align: left;
 }
 
-:root[data-theme="light"] .cv__item-description {
+body[data-theme="light"] .cv__item-description {
     color: rgba(15, 18, 21, 0.5);
 }
 
@@ -304,7 +304,7 @@ body {
     color: var(--text-dark);
 }
 
-:root[data-theme="light"] .contacts__text {
+body[data-theme="light"] .contacts__text {
     color: var(--text-light);
 }
 
@@ -322,7 +322,7 @@ body {
     color: var(--muted-dark);
 }
 
-:root[data-theme="light"] .contacts__label {
+body[data-theme="light"] .contacts__label {
     color: var(--muted-light);
 }
 
@@ -335,7 +335,7 @@ body {
     transition: opacity 0.2s ease;
 }
 
-:root[data-theme="light"] .contacts__value {
+body[data-theme="light"] .contacts__value {
     color: var(--text-light);
 }
 
@@ -378,7 +378,7 @@ body {
     min-width: 400px;
 }
 
-:root[data-theme="light"] .bio__text {
+body[data-theme="light"] .bio__text {
     color: var(--text-light);
 }
 
@@ -472,13 +472,15 @@ main.series {
 
 .artwork {
     width: 100%;
-    height: auto;
     object-fit: contain;
     display: block;
     aspect-ratio: 873 / 645;
     border-radius: 12px;
 }
 
+.artwork.is-animating {
+    animation: fade 260ms ease;
+}
 
 .series__info {
     width: 172px;
@@ -532,11 +534,11 @@ main.series {
     text-align: right;
 }
 
-:root[data-theme="light"] .series__info dt {
+body[data-theme="light"] .series__info dt {
     color: var(--muted-light);
 }
 
-:root[data-theme="light"] .series__info dd {
+body[data-theme="light"] .series__info dd {
     color: var(--text-light);
 }
 
@@ -547,7 +549,7 @@ main.series {
     color: var(--muted-dark);
 }
 
-:root[data-theme="light"] .series__info .info__note {
+body[data-theme="light"] .series__info .info__note {
     color: var(--muted-light);
 }
 
@@ -562,17 +564,11 @@ main.series {
 }
 
 .slider-dots {
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
     gap: 8px;
     margin-top: 16px;
-    flex-wrap: wrap;
-}
-
-.slider-dot:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
 }
 
 .slider-dot {
@@ -590,11 +586,11 @@ main.series {
     background-color: rgba(255, 255, 255, 1);
 }
 
-:root[data-theme="light"] .slider-dot {
+body[data-theme="light"] .slider-dot {
     background-color: rgba(0, 0, 0, 0.3);
 }
 
-:root[data-theme="light"] .slider-dot.active {
+body[data-theme="light"] .slider-dot.active {
     background-color: rgba(0, 0, 0, 1);
 }
 
@@ -731,6 +727,17 @@ body.viewer-open {
     }
 }
 
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 /* ─────────────────────────────────────────
    MEDIA QUERIES

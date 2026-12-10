@@ -4,11 +4,9 @@ collection: graphic-print
 description: Art series
 draft: false
 weight: 3
-featured: false
-square: false
+cardclass: " card--ratio-356-325"
 works:
-  - id: ulov-work-1
-    title: Улов
+  - title: Улов
     image:
       src: ulov-work-1.png
       alt: Графическая работа Улов — лист 1
@@ -16,8 +14,7 @@ works:
     technique: Линогравюра
     size: 29 × 29
     sheet: 1/2
-  - id: ulov-work-2
-    title: Улов
+  - title: Улов
     image:
       src: ulov-work-2.png
       alt: Графическая работа Улов — лист 2

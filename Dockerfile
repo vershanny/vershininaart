@@ -1,4 +1,4 @@
-FROM hugomods/hugo:0.159.2 AS builder
+FROM klakegg/hugo:ext-alpine AS builder
 
 # рабочая директория внутри контейнера
 WORKDIR /src

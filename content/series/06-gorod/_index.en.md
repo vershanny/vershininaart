@@ -4,11 +4,8 @@ collection: graphic-print
 description: Art series
 draft: false
 weight: 6
-featured: true
-square: false
 works:
-  - id: gorod-work-1
-    title: Stairs
+  - title: Stairs
     image:
       src: gorod-work-1.png
       alt: Graphic work City Series — sheet 1
@@ -16,8 +13,7 @@ works:
     technique: Etching
     size: 20 × 29
     sheet: 1/2
-  - id: gorod-work-2
-    title: Yard
+  - title: Yard
     image:
       src: gorod-work-2.png
       alt: Graphic work City Series — sheet 2
