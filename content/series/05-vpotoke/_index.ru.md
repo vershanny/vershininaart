@@ -4,11 +4,9 @@ collection: graphic-print
 description: Art series
 draft: false
 weight: 5
-featured: true
-square: false
+cardclass: " card--wide"
 works:
-  - id: vpotoke-work1
-    title: В потоке
+  - title: В потоке
     image:
       src: vpotoke-work1.png
       alt: Графическая работа В потоке

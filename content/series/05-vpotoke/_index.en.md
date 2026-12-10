@@ -4,11 +4,9 @@ collection: graphic-print
 description: Art series
 draft: false
 weight: 5
-featured: true
-square: false
+card-class: " card--wide"
 works:
-  - id: vpotoke-work1
-    title: In the Stream
+  - title: In the Stream
     image:
       src: vpotoke-work1.png
       alt: Graphic work In the Stream
