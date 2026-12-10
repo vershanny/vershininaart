@@ -19,24 +19,13 @@
         {{ $work := index $works 0 }}
         <div class="series__media">
             <div class="series__stage">
-                {{ $imgRes := $.Resources.GetMatch $work.image.src }}
                 <button class="artwork-open" type="button" aria-label="{{ i18n "openArtwork" }}">
-                    {{ if $imgRes }}
-                        {{ $full := $imgRes.Resize "1600x webp q88" }}
-                        <img
-                            class="artwork"
-                            src="{{ $full.RelPermalink }}"
-                            alt="{{ $work.image.alt }}"
-                            data-artwork-image
-                        />
-                    {{ else }}
-                        <img
-                            class="artwork"
-                            src="/series/{{ $seriesName }}/{{ $work.image.src }}"
-                            alt="{{ $work.image.alt }}"
-                            data-artwork-image
-                        />
-                    {{ end }}
+                    <img
+                        class="artwork"
+                        src="{{ partial "gallery-image-url.html" (dict "page" . "series" $seriesName "src" $work.image.src) }}"
+                        alt="{{ $work.image.alt }}"
+                        data-artwork-image
+                    />
                 </button>
             </div>
 
@@ -73,24 +62,13 @@
                 </button>
 
                 {{ $firstWork := index $works 0 }}
-                {{ $firstImgRes := $.Resources.GetMatch $firstWork.image.src }}
                 <button class="artwork-open" type="button" aria-label="{{ i18n "openArtwork" }}">
-                    {{ if $firstImgRes }}
-                        {{ $firstFull := $firstImgRes.Resize "1600x webp q88" }}
-                        <img
-                            class="artwork"
-                            src="{{ $firstFull.RelPermalink }}"
-                            alt="{{ $firstWork.image.alt }}"
-                            data-artwork-image
-                        />
-                    {{ else }}
-                        <img
-                            class="artwork"
-                            src="/series/{{ $seriesName }}/{{ $firstWork.image.src }}"
-                            alt="{{ $firstWork.image.alt }}"
-                            data-artwork-image
-                        />
-                    {{ end }}
+                    <img
+                        class="artwork"
+                        src="{{ partial "gallery-image-url.html" (dict "page" . "series" $seriesName "src" $firstWork.image.src) }}"
+                        alt="{{ $firstWork.image.alt }}"
+                        data-artwork-image
+                    />
                 </button>
 
                 <button class="nav nav--next" type="button" aria-label="{{ i18n "nextWork" }}" data-slider-next>
@@ -133,11 +111,8 @@
     {{ if ne (len $works) 1 }}
     const works = [
         {{ range $works }}
-        {{ $imgRes := $.Resources.GetMatch .image.src }}
-        {{ $imgURL := printf "/series/%s/%s" $seriesName .image.src }}
-        {{ if $imgRes }}{{ $processed := $imgRes.Resize "1600x webp q88" }}{{ $imgURL = $processed.RelPermalink }}{{ end }}
         {
-            image: "{{ $imgURL }}",
+            image: "{{ partial "gallery-image-url.html" (dict "page" $ "series" $seriesName "src" .image.src) }}",
             alt: "{{ .image.alt }}",
             title: "{{ .title }}",
             year: "{{ .year }}",
@@ -159,7 +134,7 @@
     <section class="slide__gallery" aria-label="Все серии">
         {{ range sort .Pages "Weight" "asc" }}
             {{ if .Params.works }}
-                {{ $firstWork := index .Params.works 0 }}
+                {{ $firstWork := partial "series-cover-work.html" . }}
                 <!-- Извлекаем имя папки series из пути -->
                 {{ $parts := split .RelPermalink "/" }}
                 {{ $seriesName := "" }}

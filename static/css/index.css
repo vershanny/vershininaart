@@ -403,6 +403,10 @@ body[data-theme="light"] .back-to-top img {
     aspect-ratio: var(--media-width) / var(--media-height);
 }
 
+.card--contain .card__media img {
+    object-fit: contain;
+}
+
 .card--compact {
     --media-width: 227;
     --media-height: 280;

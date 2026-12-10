@@ -19,6 +19,16 @@ description = "кафедра живописи, Иркутск"
 [[cv]]
 title = "Групповые проекты"
 [[cv.items]]
+title = "Filtered Emotions"
+year = 2026
+description = "Вена, Австрия"
+
+[[cv.items]]
+title = "Эхо без границ"
+year = 2026
+description = "Казань"
+
+[[cv.items]]
 title = "После любви"
 year = 2026
 description = "Москва"
@@ -26,20 +36,20 @@ description = "Москва"
 [[cv.items]]
 title = "победить время"
 year = 2025
-description = "Санкт-петербург"
+description = "Санкт-Петербург"
 
 [[cv.items]]
-title = "moi aussi art gallary"
+title = "MOI AUSSI ART GALLERY"
 year = 2020
 description = "Венеция, Италия"
 
-[[cv.items]]
-title = "Архитектура неопределенного"
-year = 2020
-description = "лофт-пространство Spase-U, Москва"
-
 [[cv]]
 title = "Арт-ярмарки"
+[[cv.items]]
+title = "WIN WIN ярмарка новых имён"
+year = 2026
+description = "Москва"
+
 [[cv.items]]
 title = "Ярмарка графики «Контур»"
 year = 2023
@@ -48,10 +58,5 @@ description = "Нижний Новгород"
 [[cv.items]]
 title = "Арт-ярмарка 3.0"
 year = 2023
-description = "Галерее А3, Москва"
-
-[[cv.items]]
-title = "Фестиваль «Вкус бумаги»"
-year = 2021
-description = "Москва"
+description = "Галерея А3, Москва"
 +++

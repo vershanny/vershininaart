@@ -1,0 +1,33 @@
+{{ define "main" }}
+<main class="page">
+    <h1 class="page__title">{{ .Title }}</h1>
+
+    <div class="statement">
+        <div class="bio__text statement__text">
+            {{ .Content }}
+        </div>
+        <figure class="statement__artwork">
+            {{ range .Params.artwork.images }}
+                {{ $asset := $.Resources.GetMatch .src }}
+                {{ $image := $asset.Resize "1000x webp q88" }}
+                <img src="{{ $image.RelPermalink }}" alt="{{ .alt }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
+            {{ end }}
+            {{ with .Params.artwork }}
+                <figcaption class="statement__caption">
+                    {{ with $.Site.GetPage "/series/04-korabli" }}
+                        <a href="{{ .RelPermalink }}">{{ $.Params.artwork.title }}</a>
+                    {{ else }}
+                        <span>{{ .title }}</span>
+                    {{ end }}
+                    <p>{{ .caption }}</p>
+                    <dl>
+                        <div><dt>{{ i18n "yearCreated" }}:</dt><dd>{{ .year }}</dd></div>
+                        <div><dt>{{ i18n "technique" }}:</dt><dd>{{ .technique }}</dd></div>
+                        <div><dt>{{ .editionLabel }}:</dt><dd>{{ .edition }}</dd></div>
+                    </dl>
+                </figcaption>
+            {{ end }}
+        </figure>
+    </div>
+</main>
+{{ end }}

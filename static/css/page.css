@@ -156,8 +156,9 @@ body[data-theme="light"] .site-header__back:focus-visible {
 .cv__content {
     display: flex;
     flex-direction: column;
-    gap: clamp(24px, 3vw, 40px);
-    max-width: 800px;
+    gap: 24px;
+    width: min(100%, 475px);
+    padding-block: 24px;
 }
 
 .cv__section {
@@ -167,7 +168,7 @@ body[data-theme="light"] .site-header__back:focus-visible {
 
 .cv__section-header {
     display: grid;
-    grid-template-columns: 114px 1fr;
+    grid-template-columns: 114px minmax(0, 1fr);
     gap: 4px;
     align-items: start;
 }
@@ -198,13 +199,12 @@ body[data-theme="light"] .cv__section-title {
     display: flex;
     flex-direction: column;
     gap: 17px;
-    width: 357px;
 }
 
 .cv__item {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
 }
 
 .cv__item-header {
@@ -227,10 +227,12 @@ body[data-theme="light"] .cv__section-title {
     font-style: normal;
     letter-spacing: 0;
     line-height: 19.09375px;
-    text-transform: none;
+    text-transform: uppercase;
     color: #ffffff;
     text-align: left;
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 body[data-theme="light"] .cv__item-title {
@@ -351,13 +353,13 @@ body[data-theme="light"] .contacts__value {
 
 .bio__content {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: minmax(0, 400px) minmax(0, 476px);
     gap: 40px;
     align-items: start;
 }
 
 .bio__image {
-    width: min(100%, 400px);
+    width: 100%;
 }
 
 .bio__image img {
@@ -371,11 +373,13 @@ body[data-theme="light"] .contacts__value {
 .bio__text {
     display: flex;
     flex-direction: column;
-    gap: clamp(16px, 2vw, 24px);
+    gap: 16px;
+    max-width: 476px;
+    min-width: 0;
+    font-family: "SF Compact Display", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 20px;
     color: var(--text-dark);
-    min-width: 400px;
 }
 
 body[data-theme="light"] .bio__text {
@@ -384,6 +388,83 @@ body[data-theme="light"] .bio__text {
 
 .bio__text p {
     margin: 0;
+}
+
+.statement {
+    display: grid;
+    grid-template-columns: minmax(0, 417px) minmax(0, 476px);
+    grid-template-areas: "artwork text";
+    gap: clamp(24px, 7.8vw, 80px);
+    align-items: center;
+}
+
+.statement__text {
+    grid-area: text;
+}
+
+.statement__artwork {
+    grid-area: artwork;
+    margin: 0;
+}
+
+.statement__artwork img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.statement__artwork img + img,
+.statement__caption {
+    width: 74.4%;
+    margin-left: auto;
+}
+
+.statement__artwork img + img {
+    margin-top: clamp(24px, 12.2vw, 125px);
+    aspect-ratio: 310 / 183;
+    object-fit: cover;
+    object-position: right;
+}
+
+.statement__caption {
+    display: grid;
+    gap: 4px;
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+.statement__caption a,
+.statement__caption > span {
+    color: inherit;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.statement__caption p,
+.statement__caption dl,
+.statement__caption dd {
+    margin: 0;
+}
+
+.statement__caption dl {
+    display: grid;
+    gap: 4px;
+}
+
+.statement__caption dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.statement__caption p,
+.statement__caption dt {
+    color: var(--muted-dark);
+}
+
+body[data-theme="light"] .statement__caption p,
+body[data-theme="light"] .statement__caption dt {
+    color: var(--muted-light);
 }
 
 /* -----------------------------------------
@@ -745,11 +826,8 @@ body.viewer-open {
 
 @media (max-width: 1000px) {
     .bio__content {
+        grid-template-columns: clamp(200px, 30vw, 350px) minmax(0, 476px);
         gap: clamp(24px, 3vw, 40px);
-    }
-
-    .bio__image {
-        width: min(100%, clamp(200px, 30vw, 350px));
     }
 }
 
@@ -761,28 +839,9 @@ body.viewer-open {
     }
 
     /* CV */
-    .cv__content {
-        max-width: 100%;
-    }
-
     .cv__section-header {
         grid-template-columns: 1fr;
         gap: 16px;
-    }
-
-    .cv__section-items {
-        width: 100%;
-        max-width: 357px;
-    }
-
-    .cv__item-header {
-        flex-direction: column;
-        gap: 4px;
-        align-items: flex-start;
-    }
-
-    .cv__item-year {
-        text-align: left;
     }
 
     /* Contacts */
@@ -803,8 +862,12 @@ body.viewer-open {
         margin: 0 auto;
     }
 
-    .bio__text {
-        font-size: 15px;
-        min-width: auto;
+    .statement {
+        grid-template-columns: minmax(0, 476px);
+        grid-template-areas: "text" "artwork";
+    }
+
+    .statement__artwork img + img {
+        margin-top: 24px;
     }
 }

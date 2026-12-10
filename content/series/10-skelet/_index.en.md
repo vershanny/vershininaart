@@ -4,23 +4,15 @@ collection: sculpture
 description: Art series
 draft: false
 weight: 10
+cardclass: " card--contain"
 works:
   - title: Whale Skeleton
     image:
       src: skelet-work-1.png
-      alt: Sculpture Whale Skeleton — view 1
+      alt: Sculpture Whale Skeleton
     year: 2025
     technique: Plaster
     size: 48 × 12 × 13
-    sheet: 1/2
-  - title: Whale Skeleton
-    image:
-      src: skelet-work-2.png
-      alt: Sculpture Whale Skeleton — view 2
-    year: 2025
-    technique: Plaster
-    size: 48 × 12 × 13
-    sheet: 2/2
 ---
 
 # Whale Skeleton

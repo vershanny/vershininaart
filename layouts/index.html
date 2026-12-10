@@ -15,7 +15,7 @@
             {{ range sort $pages "Weight" "asc" }}
             {{ if eq .Lang $lang }} {{ $params := .Params }} {{ if eq (index
             $params "collection") $collectionId }} {{ $count = add $count 1 }}
-            {{ $firstWork := index $params.works 0 }}
+            {{ $firstWork := partial "series-cover-work.html" . }}
             <!-- Извлекаем имя папки series из пути -->
             {{ $parts := split .RelPermalink "/" }} {{ $seriesName := "" }} {{
             range $i, $part := $parts }} {{ if eq $part "series" }} {{
@@ -24,8 +24,11 @@
             <a class="card {{ $params.cardclass }}" href="{{ .RelPermalink }}">
                 <figure class="card__media">
                     {{ if $imgRes }}
-                        {{ $thumbSpec := partial "card-thumb-spec.html" (dict "cardclass" $params.cardclass) }}
-                        {{ $thumb := $imgRes.Resize $thumbSpec }}
+                        {{ $thumb := $imgRes }}
+                        {{ if not $params.galleryoriginals }}
+                            {{ $thumbSpec := partial "card-thumb-spec.html" (dict "cardclass" $params.cardclass) }}
+                            {{ $thumb = $imgRes.Resize $thumbSpec }}
+                        {{ end }}
                         <img
                             src="{{ $thumb.RelPermalink }}"
                             alt="{{ $firstWork.image.alt }}"

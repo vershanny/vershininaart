@@ -13,7 +13,7 @@
             {{ end }}
             
             <!-- Ссылки на основные страницы -->
-            {{ $navSections := slice "about" "cv" "contacts" }}
+            {{ $navSections := slice "about" "artist-statement" "cv" "contacts" }}
             {{ range $navSections }}
                 {{ $section := $site.GetPage (printf "/%s" .) }}
                 {{ if $section }}

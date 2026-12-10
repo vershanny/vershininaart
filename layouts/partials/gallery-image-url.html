@@ -1,0 +1,9 @@
+{{- $url := printf "/series/%s/%s" .series .src -}}
+{{- with .page.Resources.GetMatch .src -}}
+    {{- if $.page.Params.galleryoriginals -}}
+        {{- $url = .RelPermalink -}}
+    {{- else -}}
+        {{- $url = (.Resize "1600x webp q88").RelPermalink -}}
+    {{- end -}}
+{{- end -}}
+{{- return $url -}}

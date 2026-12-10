@@ -19,6 +19,16 @@ description = "Department of Painting, Irkutsk"
 [[cv]]
 title = "Group Projects"
 [[cv.items]]
+title = "Filtered Emotions"
+year = 2026
+description = "Vienna, Austria"
+
+[[cv.items]]
+title = "Echo Without Borders"
+year = 2026
+description = "Kazan"
+
+[[cv.items]]
 title = "After Love"
 year = 2026
 description = "Moscow"
@@ -33,13 +43,13 @@ title = "MOI AUSSI ART GALLERY"
 year = 2020
 description = "Venice, Italy"
 
-[[cv.items]]
-title = "Architecture of the Uncertain"
-year = 2020
-description = "Space-U Loft, Moscow"
-
 [[cv]]
 title = "Art Fairs"
+[[cv.items]]
+title = "WIN WIN New Names Art Fair"
+year = 2026
+description = "Moscow"
+
 [[cv.items]]
 title = "Contour Graphic Art Fair"
 year = 2023
@@ -50,8 +60,4 @@ title = "Art Fair 3.0"
 year = 2023
 description = "Gallery A3, Moscow"
 
-[[cv.items]]
-title = "Taste of Paper Festival"
-year = 2021
-description = "Moscow"
 +++

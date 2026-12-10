@@ -4,6 +4,7 @@ collection: graphic-print
 description: Art series
 draft: false
 weight: 4
+cover: korabli-work-2.png
 works:
   - title: Crossing
     image:

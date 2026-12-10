@@ -1,0 +1,7 @@
+{{- $work := index .Params.works 0 -}}
+{{- with .Params.cover -}}
+    {{- with where $.Params.works "image.src" . -}}
+        {{- $work = index . 0 -}}
+    {{- end -}}
+{{- end -}}
+{{- return $work -}}
